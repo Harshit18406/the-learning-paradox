@@ -1,0 +1,13 @@
+arm,lesson,seen_students,scored,unobserved,represented_classes
+augmented,1,277,257,20,14
+augmented,2,277,247,30,14
+augmented,3,277,245,32,14
+augmented,4,277,236,41,14
+control,1,320,297,23,17
+control,2,320,238,82,14
+control,3,320,283,37,17
+control,4,320,258,62,17
+vanilla,1,242,214,28,13
+vanilla,2,242,209,33,13
+vanilla,3,242,214,28,13
+vanilla,4,242,201,41,13

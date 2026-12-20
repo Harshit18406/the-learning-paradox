@@ -1,0 +1,250 @@
+{
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Lessons",
+        "columns": [
+          {
+            "name": "Arm",
+            "dataType": "string",
+            "sourceColumn": "Arm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Lesson",
+            "dataType": "string",
+            "sourceColumn": "Lesson",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Sessions",
+            "dataType": "double",
+            "sourceColumn": "Sessions",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PracticeSum",
+            "dataType": "double",
+            "sourceColumn": "PracticeSum",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ExamSum",
+            "dataType": "double",
+            "sourceColumn": "ExamSum",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AIEligible",
+            "dataType": "double",
+            "sourceColumn": "AIEligible",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AIMatched",
+            "dataType": "double",
+            "sourceColumn": "AIMatched",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AIPrompts",
+            "dataType": "double",
+            "sourceColumn": "AIPrompts",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AITurns",
+            "dataType": "double",
+            "sourceColumn": "AITurns",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Lessons",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Arm = text, Lesson = text, Sessions = number, PracticeSum = number, ExamSum = number, AIEligible = number, AIMatched = number, AIPrompts = number, AITurns = number], {{\"Tutor\", \"S1\", 257, 157.75, 105.7735119047619, 257, 251, 3546, 243}, {\"Tutor\", \"S2\", 247, 157.2, 83.00079365079367, 247, 233, 5042, 226}, {\"Tutor\", \"S3\", 245, 169.00000000000003, 72.69583333333337, 245, 235, 6051, 230}, {\"Tutor\", \"S4\", 236, 175.0, 49.00188492063492, 236, 221, 5502, 217}, {\"Control\", \"S1\", 297, 97.99999999999999, 111.02142857142857, 0, 0, 0, 0}, {\"Control\", \"S2\", 238, 89.40000000000006, 98.60545634920638, 0, 0, 0, 0}, {\"Control\", \"S3\", 283, 58.60000000000003, 79.03125000000009, 0, 0, 0, 0}, {\"Control\", \"S4\", 258, 59.40000000000003, 57.195833333333304, 0, 0, 0, 0}, {\"Base\", \"S1\", 214, 115.75, 74.9467261904762, 214, 210, 1771, 198}, {\"Base\", \"S2\", 209, 86.60000000000004, 69.3814484126984, 209, 198, 2028, 168}, {\"Base\", \"S3\", 214, 102.80000000000005, 49.43749999999998, 214, 202, 2200, 187}, {\"Base\", \"S4\", 201, 91.80000000000004, 46.65317460317457, 201, 185, 2018, 162}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Practice score",
+            "expression": "DIVIDE(SUM(Lessons[PracticeSum]),SUM(Lessons[Sessions]))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Exam score",
+            "expression": "DIVIDE(SUM(Lessons[ExamSum]),SUM(Lessons[Sessions]))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Prompt coverage",
+            "expression": "DIVIDE(SUM(Lessons[AIMatched]),SUM(Lessons[AIEligible]))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Follow-up share",
+            "expression": "DIVIDE(SUM(Lessons[AITurns]),SUM(Lessons[AIMatched]))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Prompts per session",
+            "expression": "DIVIDE(SUM(Lessons[AIPrompts]),SUM(Lessons[AIEligible]))",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Scored sessions",
+            "expression": "SUM(Lessons[Sessions])",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "Effects",
+        "columns": [
+          {
+            "name": "Endpoint",
+            "dataType": "string",
+            "sourceColumn": "Endpoint",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Comparison",
+            "dataType": "string",
+            "sourceColumn": "Comparison",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Estimate",
+            "dataType": "double",
+            "sourceColumn": "Estimate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Lower",
+            "dataType": "double",
+            "sourceColumn": "Lower",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Upper",
+            "dataType": "double",
+            "sourceColumn": "Upper",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Holm",
+            "dataType": "double",
+            "sourceColumn": "Holm",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Effects",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Endpoint = text, Comparison = text, Estimate = number, Lower = number, Upper = number, Holm = number], {{\"exam\", \"Base - Control\", -5.434633764103348, -9.959786481957243, -0.9094810462494518, 0.0591718419604738}, {\"exam\", \"Tutor - Control\", -0.4317757173923228, -3.1311149305102703, 2.2675634957256245, 0.7485749954417817}, {\"exam\", \"Tutor - Base\", 5.002858046711024, 0.301829454809309, 9.70388663861274, 0.0750894246662506}, {\"practice\", \"Base - Control\", 13.701769565719484, 7.453071902744438, 19.95046722869453, 0.000261837195274}, {\"practice\", \"Tutor - Control\", 36.12808526868898, 29.72939504165287, 42.5267754957251, 8.712408267619726e-14}, {\"practice\", \"Tutor - Base\", 22.4263157029695, 15.53251685072639, 29.32011455521261, 2.794716731935565e-07}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Points",
+            "expression": "IF(COUNTROWS(Effects)=1, MAX(Effects[Estimate]))",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Low 95",
+            "expression": "IF(COUNTROWS(Effects)=1, MAX(Effects[Lower]))",
+            "formatString": "0.00"
+          },
+          {
+            "name": "High 95",
+            "expression": "IF(COUNTROWS(Effects)=1, MAX(Effects[Upper]))",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Adjusted p",
+            "expression": "IF(COUNTROWS(Effects)=1, MAX(Effects[Holm]))",
+            "formatString": "0.0000"
+          }
+        ]
+      },
+      {
+        "name": "Readiness",
+        "columns": [
+          {
+            "name": "Arm",
+            "dataType": "string",
+            "sourceColumn": "Arm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Threshold",
+            "dataType": "string",
+            "sourceColumn": "Threshold",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Flags",
+            "dataType": "double",
+            "sourceColumn": "Flags",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Misses",
+            "dataType": "double",
+            "sourceColumn": "Misses",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Scored",
+            "dataType": "double",
+            "sourceColumn": "Scored",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Readiness",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Arm = text, Threshold = text, Flags = number, Misses = number, Scored = number], {{\"Tutor\", \"60%\", 680, 460, 985}, {\"Tutor\", \"70%\", 542, 354, 985}, {\"Tutor\", \"80%\", 477, 318, 985}, {\"Control\", \"60%\", 220, 75, 1076}, {\"Control\", \"70%\", 120, 28, 1076}, {\"Control\", \"80%\", 86, 22, 1076}, {\"Base\", \"60%\", 338, 233, 838}, {\"Base\", \"70%\", 177, 116, 838}, {\"Base\", \"80%\", 124, 80, 838}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Flagged sessions",
+            "expression": "IF(HASONEVALUE(Readiness[Threshold]),SUM(Readiness[Flags]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Below half",
+            "expression": "IF(HASONEVALUE(Readiness[Threshold]),SUM(Readiness[Misses]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Share of flags",
+            "expression": "DIVIDE([Below half],[Flagged sessions])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Share of sessions",
+            "expression": "DIVIDE([Below half],SUM(Readiness[Scored]))",
+            "formatString": "0.0%"
+          }
+        ]
+      }
+    ]
+  }
+}

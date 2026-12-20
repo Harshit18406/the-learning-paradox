@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "4fa05dab10e0a4312c54",
+  "position": {
+    "x": 25,
+    "y": 390,
+    "width": 1230,
+    "height": 310,
+    "z": 415,
+    "tabOrder": 415
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Effects"
+                    }
+                  },
+                  "Property": "Endpoint"
+                }
+              },
+              "queryRef": "Effects.Endpoint"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Effects"
+                    }
+                  },
+                  "Property": "Comparison"
+                }
+              },
+              "queryRef": "Effects.Comparison"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Effects"
+                    }
+                  },
+                  "Property": "Points"
+                }
+              },
+              "queryRef": "Effects.Points"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Effects"
+                    }
+                  },
+                  "Property": "Low 95"
+                }
+              },
+              "queryRef": "Effects.Low 95"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Effects"
+                    }
+                  },
+                  "Property": "High 95"
+                }
+              },
+              "queryRef": "Effects.High 95"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Effects"
+                    }
+                  },
+                  "Property": "Adjusted p"
+                }
+              },
+              "queryRef": "Effects.Adjusted p"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Classroom-clustered estimates  |  Holm correction across six tests'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

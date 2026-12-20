@@ -1,0 +1,15 @@
+work/
+node_modules/
+*.zip
+*.dta
+*.csv
+!reports/*.csv
+data/raw/
+data/processed/
+.env*
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pbi/
+*.pbix
+.DS_Store

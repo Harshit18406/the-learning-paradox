@@ -1,0 +1,156 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "406bc84892922fb91aaf",
+  "position": {
+    "x": 20,
+    "y": 340,
+    "width": 1240,
+    "height": 365,
+    "z": 360,
+    "tabOrder": 360
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lessons"
+                    }
+                  },
+                  "Property": "Arm"
+                }
+              },
+              "queryRef": "Lessons.Arm"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lessons"
+                    }
+                  },
+                  "Property": "Lesson"
+                }
+              },
+              "queryRef": "Lessons.Lesson"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lessons"
+                    }
+                  },
+                  "Property": "Scored sessions"
+                }
+              },
+              "queryRef": "Lessons.Scored sessions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lessons"
+                    }
+                  },
+                  "Property": "Practice score"
+                }
+              },
+              "queryRef": "Lessons.Practice score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lessons"
+                    }
+                  },
+                  "Property": "Exam score"
+                }
+              },
+              "queryRef": "Lessons.Exam score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lessons"
+                    }
+                  },
+                  "Property": "Prompt coverage"
+                }
+              },
+              "queryRef": "Lessons.Prompt coverage"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lessons"
+                    }
+                  },
+                  "Property": "Follow-up share"
+                }
+              },
+              "queryRef": "Lessons.Follow-up share"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lessons"
+                    }
+                  },
+                  "Property": "Prompts per session"
+                }
+              },
+              "queryRef": "Lessons.Prompts per session"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Observed sessions  |  Follow-up share uses matched sessions only'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

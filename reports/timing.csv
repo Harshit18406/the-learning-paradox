@@ -1,0 +1,13 @@
+lesson,actor,records,dated,undated
+1,assistant,5459,5459,0
+1,system,1602,1602,0
+1,user,5450,5450,0
+2,assistant,7256,5025,2231
+2,system,1756,0,1756
+2,user,7210,4979,2231
+3,assistant,8286,8286,0
+3,system,1884,0,1884
+3,user,8281,8281,0
+4,assistant,7730,7730,0
+4,system,1847,0,1847
+4,user,7725,7725,0

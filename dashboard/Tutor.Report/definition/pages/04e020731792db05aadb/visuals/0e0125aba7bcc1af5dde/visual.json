@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "0e0125aba7bcc1af5dde",
+  "position": {
+    "x": 25,
+    "y": 390,
+    "width": 1220,
+    "height": 315,
+    "z": 415,
+    "tabOrder": 415
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Readiness"
+                    }
+                  },
+                  "Property": "Threshold"
+                }
+              },
+              "queryRef": "Readiness.Threshold"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Readiness"
+                    }
+                  },
+                  "Property": "Arm"
+                }
+              },
+              "queryRef": "Readiness.Arm"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Readiness"
+                    }
+                  },
+                  "Property": "Flagged sessions"
+                }
+              },
+              "queryRef": "Readiness.Flagged sessions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Readiness"
+                    }
+                  },
+                  "Property": "Below half"
+                }
+              },
+              "queryRef": "Readiness.Below half"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Readiness"
+                    }
+                  },
+                  "Property": "Share of flags"
+                }
+              },
+              "queryRef": "Readiness.Share of flags"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Readiness"
+                    }
+                  },
+                  "Property": "Share of sessions"
+                }
+              },
+              "queryRef": "Readiness.Share of sessions"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Two denominators  |  flagged sessions and all scored sessions'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

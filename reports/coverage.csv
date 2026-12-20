@@ -1,0 +1,4 @@
+arm,students,known_gpa,baseline,complete_four,ever_matched,multiple_observed,multiple_active
+augmented,277,271,0.8097457970479703,180,277,273,268
+control,320,316,0.8220675569620255,157,0,315,0
+vanilla,242,238,0.817042273109244,149,241,234,228
